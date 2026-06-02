@@ -1,0 +1,52 @@
+id: scenario_4
+name: Scenario 4 — Operator-Heavy
+description: One operator (KPN) dominates the Bengaluru → Kochi fleet (8 of 10). Operator weight is 2.0 here.
+
+route:
+  id: BLR_KOC
+  name: Bengaluru → Kochi (and reverse)
+  stops: [Bengaluru, A, B, C, D, Kochi]
+  segments:
+    - { from_stop: Bengaluru, to_stop: A, distance_km: 100 }
+    - { from_stop: A, to_stop: B, distance_km: 120 }
+    - { from_stop: B, to_stop: C, distance_km: 100 }
+    - { from_stop: C, to_stop: D, distance_km: 120 }
+    - { from_stop: D, to_stop: Kochi, distance_km: 100 }
+
+stations:
+  - { id: st_A, name: A, position_km_from_origin: 100, chargers: 1, route_ids: [BLR_KOC], supports_directions: [BK, KB] }
+  - { id: st_B, name: B, position_km_from_origin: 220, chargers: 1, route_ids: [BLR_KOC], supports_directions: [BK, KB] }
+  - { id: st_C, name: C, position_km_from_origin: 320, chargers: 1, route_ids: [BLR_KOC], supports_directions: [BK, KB] }
+  - { id: st_D, name: D, position_km_from_origin: 440, chargers: 1, route_ids: [BLR_KOC], supports_directions: [BK, KB] }
+
+operators:
+  - { id: kpn,      name: KPN }
+  - { id: freshbus, name: Freshbus }
+  - { id: flixbus,  name: Flixbus }
+
+weights:
+  individual: 1.0
+  operator: 2.0
+  overall: 1.0
+
+buses:
+  - { id: bus-BK-01, operator_id: kpn,      direction: BK, departure: "19:00" }
+  - { id: bus-BK-02, operator_id: kpn,      direction: BK, departure: "19:15" }
+  - { id: bus-BK-03, operator_id: kpn,      direction: BK, departure: "19:30" }
+  - { id: bus-BK-04, operator_id: kpn,      direction: BK, departure: "19:45" }
+  - { id: bus-BK-05, operator_id: kpn,      direction: BK, departure: "20:00" }
+  - { id: bus-BK-06, operator_id: kpn,      direction: BK, departure: "20:15" }
+  - { id: bus-BK-07, operator_id: kpn,      direction: BK, departure: "20:30" }
+  - { id: bus-BK-08, operator_id: kpn,      direction: BK, departure: "20:45" }
+  - { id: bus-BK-09, operator_id: freshbus, direction: BK, departure: "21:00" }
+  - { id: bus-BK-10, operator_id: flixbus,  direction: BK, departure: "21:15" }
+  - { id: bus-KB-01, operator_id: freshbus, direction: KB, departure: "19:00" }
+  - { id: bus-KB-02, operator_id: flixbus,  direction: KB, departure: "19:15" }
+  - { id: bus-KB-03, operator_id: kpn,      direction: KB, departure: "19:30" }
+  - { id: bus-KB-04, operator_id: freshbus, direction: KB, departure: "19:45" }
+  - { id: bus-KB-05, operator_id: flixbus,  direction: KB, departure: "20:00" }
+  - { id: bus-KB-06, operator_id: kpn,      direction: KB, departure: "20:15" }
+  - { id: bus-KB-07, operator_id: freshbus, direction: KB, departure: "20:30" }
+  - { id: bus-KB-08, operator_id: flixbus,  direction: KB, departure: "20:45" }
+  - { id: bus-KB-09, operator_id: kpn,      direction: KB, departure: "21:00" }
+  - { id: bus-KB-10, operator_id: freshbus, direction: KB, departure: "21:15" }
